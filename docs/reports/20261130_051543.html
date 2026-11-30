@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ogłoszenia – Członek Rady Nadzorczej</title>
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    background: #f0f4f8;
+    color: #1a202c;
+    min-height: 100vh;
+}
+
+.container { max-width: 900px; margin: 0 auto; padding: 0 16px 48px; }
+
+/* ── Zakładka przeszukanych źródeł ───────────────── */
+.sources-box {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 14px 20px;
+    margin: 16px 0;
+    font-size: 0.88rem;
+}
+.sources-box summary {
+    cursor: pointer; font-weight: 600; color: #1d4ed8; user-select: none;
+}
+.sources-box[open] summary { margin-bottom: 10px; }
+.src-note { color: #475569; margin-bottom: 12px; line-height: 1.5; }
+.src-list { margin: 6px 0 12px 18px; line-height: 1.7; }
+.sources-box h4 { margin-top: 12px; color: #334155; }
+
+/* ── Header ──────────────────────────────────────── */
+header {
+    background: linear-gradient(135deg, #1e3a5f 0%, #2563eb 100%);
+    color: #fff;
+    padding: 36px 32px 40px;
+    margin-bottom: 32px;
+    position: relative;
+    overflow: hidden;
+}
+header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.header-back {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 500;
+    margin-bottom: 16px;
+    transition: color 0.15s;
+}
+.header-back:hover { color: #fff; }
+header h1 {
+    position: relative;
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: -0.4px;
+    margin-bottom: 10px;
+}
+.header-meta {
+    position: relative;
+    font-size: 0.875rem;
+    opacity: 0.85;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: center;
+}
+.header-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 99px;
+    padding: 3px 12px;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+.chip-green { background: rgba(34,197,94,0.25); color: #bbf7d0; }
+
+/* ── Info banners ─────────────────────────────────── */
+.banner {
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    font-size: 0.875rem;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+}
+.banner-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 1px; }
+.banner-yellow { background: #fefce8; border: 1px solid #fde68a; color: #713f12; }
+.banner-blue   { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; }
+
+/* ── Section heading ──────────────────────────────── */
+.section-heading {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #718096;
+    margin: 28px 0 12px;
+}
+
+/* ── Announcement card ────────────────────────────── */
+.card {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    margin-bottom: 16px;
+    overflow: hidden;
+    transition: box-shadow 0.15s, border-color 0.15s;
+}
+.card:hover {
+    box-shadow: 0 4px 24px rgba(37,99,235,0.10);
+    border-color: #93c5fd;
+}
+
+.card-header {
+    padding: 16px 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    border-bottom: 1px solid #f1f5f9;
+}
+.card-number {
+    min-width: 32px;
+    height: 32px;
+    background: #eff6ff;
+    color: #2563eb;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+.card-title {
+    flex: 1;
+    font-size: 0.975rem;
+    font-weight: 600;
+    line-height: 1.45;
+    color: #1a202c;
+}
+.card-title a {
+    color: inherit;
+    text-decoration: none;
+}
+.card-title a:hover { color: #2563eb; text-decoration: underline; }
+
+.card-body { padding: 16px 20px; }
+
+/* ── Metadata pills ───────────────────────────────── */
+.meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+.meta-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 99px;
+    padding: 4px 12px;
+    font-size: 0.78rem;
+    color: #4a5568;
+}
+.meta-pill strong { color: #1a202c; font-weight: 600; }
+
+.date-badge {
+    background: #f0fdf4;
+    border-color: #86efac;
+    color: #15803d;
+}
+.date-unknown {
+    background: #fefce8;
+    border-color: #fde68a;
+    color: #92400e;
+}
+
+/* ── URL link ─────────────────────────────────────── */
+.url-link {
+    display: block;
+    font-size: 0.78rem;
+    color: #2563eb;
+    word-break: break-all;
+    margin-bottom: 14px;
+    text-decoration: none;
+    opacity: 0.8;
+}
+.url-link:hover { opacity: 1; text-decoration: underline; }
+
+/* ── Summary ──────────────────────────────────────── */
+.label {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #a0aec0;
+    margin-bottom: 6px;
+}
+.summary-box {
+    background: #f8fafc;
+    border-left: 3px solid #93c5fd;
+    border-radius: 0 6px 6px 0;
+    padding: 10px 14px;
+    font-size: 0.875rem;
+    font-style: italic;
+    color: #4a5568;
+    line-height: 1.65;
+}
+
+/* ── Expandable details ───────────────────────────── */
+details { margin-top: 12px; }
+summary {
+    cursor: pointer;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #2563eb;
+    padding: 6px 0;
+    list-style: none;
+    user-select: none;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+summary::before { content: "▶"; font-size: 0.65em; transition: transform 0.2s; }
+details[open] summary::before { content: "▼"; }
+.details-content {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 14px;
+    margin-top: 8px;
+    font-size: 0.82rem;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    word-break: break-word;
+    max-height: 400px;
+    overflow-y: auto;
+    color: #4a5568;
+}
+
+/* ── Empty state ──────────────────────────────────── */
+.empty {
+    text-align: center;
+    padding: 60px 20px;
+    color: #a0aec0;
+    font-size: 1rem;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    margin-top: 16px;
+}
+.empty-icon { font-size: 2.5rem; display: block; margin-bottom: 12px; }
+
+/* ── Footer ───────────────────────────────────────── */
+footer {
+    text-align: center;
+    font-size: 0.78rem;
+    color: #a0aec0;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid #e2e8f0;
+}
+footer a { color: #2563eb; text-decoration: none; }
+footer a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+
+  <header>
+    <a class="header-back" href="../index.html">&#8592; Powrót do listy raportów</a>
+    <h1>&#128269; Ogłoszenia – Członek Rady Nadzorczej</h1>
+    <div class="header-meta">
+      <span class="header-chip">&#128197; 2026-11-30 05:15</span>
+      <span class="header-chip chip-green">&#9679; 1 ogłoszeń</span>
+      <span class="header-chip">&#127760; DuckDuckGo (pl-pl) + strony źródłowe</span>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="banner banner-yellow">
+      <span class="banner-icon">&#9888;</span>
+      <div><strong>Uwaga metodyczna:</strong> Wyniki obejmują wyłącznie ogłoszenia dotyczące stanowiska
+      <em>członka rady nadzorczej</em>. Ogłoszenia zarządcze (zarząd, prezes) zostały odfiltrowane.</div>
+    </div>
+
+    <div class="banner banner-blue"><span class="banner-icon">&#128197;</span><div><strong>Filtr daty:</strong> Wyświetlane są wyłącznie ogłoszenia opublikowane w okresie <strong>30.10.2026 → 30.11.2026</strong>. Ogłoszeń bez rozpoznanej daty: <strong>1</strong> (oznaczone żółto).</div></div>
+
+    
+<details class="sources-box">
+  <summary>&#127760; Przeszukane źródła (1140) &mdash; kliknij, aby rozwinąć</summary>
+  <p class="src-note">Raport powstaje z bezpośredniego odczytu poniższych stron
+  (oficjalne Biuletyny Informacji Publicznej i portale korporacyjne, na których
+  zgodnie z ustawą publikowane są ogłoszenia o konkursach do rad nadzorczych)
+  oraz uzupełniająco z wyszukiwarki DuckDuckGo ograniczonej do domen
+  <code>.gov.pl</code> / BIP.</p>
+  <h4>Ministerstwa / centra rządowe (5)</h4><ul class="src-list"><li><a href="https://www.gov.pl/web/aktywa-majatkowe/aktualnosci" target="_blank" rel="noopener">Ministerstwo Aktywów Państwowych</a> &mdash; <code style="font-size:0.78em;">https://www.gov.pl/web/aktywa-majatkowe/aktualnosci</code></li><li><a href="https://www.gov.pl/web/finanse/aktualnosci" target="_blank" rel="noopener">Ministerstwo Finansów</a> &mdash; <code style="font-size:0.78em;">https://www.gov.pl/web/finanse/aktualnosci</code></li><li><a href="https://www.gov.pl/web/klimat/aktualnosci" target="_blank" rel="noopener">Ministerstwo Klimatu i Środowiska</a> &mdash; <code style="font-size:0.78em;">https://www.gov.pl/web/klimat/aktualnosci</code></li><li><a href="https://www.gov.pl/web/infrastruktura/aktualnosci" target="_blank" rel="noopener">Ministerstwo Infrastruktury</a> &mdash; <code style="font-size:0.78em;">https://www.gov.pl/web/infrastruktura/aktualnosci</code></li><li><a href="https://www.gov.pl/web/cyfryzacja/aktualnosci" target="_blank" rel="noopener">Ministerstwo Cyfryzacji</a> &mdash; <code style="font-size:0.78em;">https://www.gov.pl/web/cyfryzacja/aktualnosci</code></li></ul><h4>BIP-y samorządów gmin i powiatów (5)</h4><ul class="src-list"><li><a href="https://um_jaslo.bip.gov.pl" target="_blank" rel="noopener">BIP Miasta Jaslo</a> &mdash; <code style="font-size:0.78em;">https://um_jaslo.bip.gov.pl</code></li><li><a href="https://www.bip.krakow.pl" target="_blank" rel="noopener">BIP m.st. Krakow</a> &mdash; <code style="font-size:0.78em;">https://www.bip.krakow.pl</code></li><li><a href="https://bip.wroclaw.pl" target="_blank" rel="noopener">BIP m.st. Wroclaw</a> &mdash; <code style="font-size:0.78em;">https://bip.wroclaw.pl</code></li><li><a href="https://bip.poznan.pl" target="_blank" rel="noopener">BIP m.st. Poznan</a> &mdash; <code style="font-size:0.78em;">https://bip.poznan.pl</code></li><li><a href="https://bip.bialystok.pl" target="_blank" rel="noopener">BIP m.st. Bialystok</a> &mdash; <code style="font-size:0.78em;">https://bip.bialystok.pl</code></li></ul><h4>Spółki Skarbu Państwa i spółki z istotnym udziałem SP (24)</h4><ul class="src-list"><li><a href="https://www.orlen.pl" target="_blank" rel="noopener">ORLEN S.A.</a> &mdash; <code style="font-size:0.78em;">https://www.orlen.pl</code></li><li><a href="https://www.gkpge.pl" target="_blank" rel="noopener">Grupa PGE</a> &mdash; <code style="font-size:0.78em;">https://www.gkpge.pl</code></li><li><a href="https://www.tauron.pl" target="_blank" rel="noopener">TAURON Polska Energia</a> &mdash; <code style="font-size:0.78em;">https://www.tauron.pl</code></li><li><a href="https://grupa-enea.pl" target="_blank" rel="noopener">Grupa Enea</a> &mdash; <code style="font-size:0.78em;">https://grupa-enea.pl</code></li><li><a href="https://www.grupa-energa.pl" target="_blank" rel="noopener">Grupa Energa</a> &mdash; <code style="font-size:0.78em;">https://www.grupa-energa.pl</code></li><li><a href="https://kghm.com" target="_blank" rel="noopener">KGHM Polska Miedź</a> &mdash; <code style="font-size:0.78em;">https://kghm.com</code></li><li><a href="https://www.plk-sa.pl" target="_blank" rel="noopener">PKP Polskie Linie Kolejowe</a> &mdash; <code style="font-size:0.78em;">https://www.plk-sa.pl</code></li><li><a href="https://pkpcargo.com" target="_blank" rel="noopener">PKP Cargo</a> &mdash; <code style="font-size:0.78em;">https://pkpcargo.com</code></li><li><a href="https://www.intercity.pl" target="_blank" rel="noopener">PKP Intercity</a> &mdash; <code style="font-size:0.78em;">https://www.intercity.pl</code></li><li><a href="https://www.poczta-polska.pl" target="_blank" rel="noopener">Poczta Polska</a> &mdash; <code style="font-size:0.78em;">https://www.poczta-polska.pl</code></li><li><a href="https://www.pzu.pl" target="_blank" rel="noopener">Grupa PZU</a> &mdash; <code style="font-size:0.78em;">https://www.pzu.pl</code></li><li><a href="https://www.gpw.pl" target="_blank" rel="noopener">GPW Warszawska Giełda Papierów Wartościowych</a> &mdash; <code style="font-size:0.78em;">https://www.gpw.pl</code></li><li><a href="https://www.kdpw.pl" target="_blank" rel="noopener">KDPW</a> &mdash; <code style="font-size:0.78em;">https://www.kdpw.pl</code></li><li><a href="https://www.bgk.pl" target="_blank" rel="noopener">Bank Gospodarstwa Krajowego</a> &mdash; <code style="font-size:0.78em;">https://www.bgk.pl</code></li><li><a href="https://www.pkobp.pl" target="_blank" rel="noopener">PKO Bank Polski</a> &mdash; <code style="font-size:0.78em;">https://www.pkobp.pl</code></li><li><a href="https://www.gaz-system.pl" target="_blank" rel="noopener">Gaz-System</a> &mdash; <code style="font-size:0.78em;">https://www.gaz-system.pl</code></li><li><a href="https://www.pse.pl" target="_blank" rel="noopener">Polskie Sieci Elektroenergetyczne</a> &mdash; <code style="font-size:0.78em;">https://www.pse.pl</code></li><li><a href="https://pfr.pl" target="_blank" rel="noopener">Polski Fundusz Rozwoju</a> &mdash; <code style="font-size:0.78em;">https://pfr.pl</code></li><li><a href="https://cpk.pl" target="_blank" rel="noopener">Centralny Port Komunikacyjny</a> &mdash; <code style="font-size:0.78em;">https://cpk.pl</code></li><li><a href="https://www.wody.gov.pl" target="_blank" rel="noopener">Wody Polskie</a> &mdash; <code style="font-size:0.78em;">https://www.wody.gov.pl</code></li><li><a href="https://www.arpindustrial.pl" target="_blank" rel="noopener">ARP Industrial (Agencja Rozwoju Przemysłu)</a> &mdash; <code style="font-size:0.78em;">https://www.arpindustrial.pl</code></li><li><a href="https://www.port.gdansk.pl" target="_blank" rel="noopener">Zarząd Morskich Portów Gdańsk</a> &mdash; <code style="font-size:0.78em;">https://www.port.gdansk.pl</code></li><li><a href="https://www.port.gdynia.pl" target="_blank" rel="noopener">Zarząd Portów Gdynia</a> &mdash; <code style="font-size:0.78em;">https://www.port.gdynia.pl</code></li><li><a href="https://port.szczecin.pl" target="_blank" rel="noopener">Szczecińskie i Świnoujskie Porty</a> &mdash; <code style="font-size:0.78em;">https://port.szczecin.pl</code></li></ul><h4>BIP-y samorządów &mdash; dzisiejsze okno rotacyjne (100/1106)</h4><p class="src-note">Realne adresy BIP rozpoznane dla <strong>52/100</strong> podmiotów tego okna (pełne mapowanie buduje <code>tools/resolve_bip_urls.py</code>).</p><ul class="src-list"><li>URZĄD GMINY DOBRA &mdash; <a href="https://www.gov.pl/web/bip/urzad-gminy-dobra-zachodniopomorskie-policki-dobra-szczecinska" target="_blank" rel="noopener"><code style="font-size:0.78em;">https://www.gov.pl/web/bip/urzad-gminy-dobra-zachodniopomorskie-policki-dobra-szczecinska</code></a></li><li>URZĄD GMINY GODZIESZE WIELKIE &mdash; <a href="https://duckduckgo.com/?q=nabor+kandydatow+rada+nadzorcza+URZ%C4%84D+GMINY+GODZIESZE+WIELKIE+site%3Agov.pl" target="_blank" rel="noopener">szukaj ogłoszeń (brak rozpoznanego BIP)</a></li><li>URZĄD GMINY JELENIEWO &mdash; <a href="https://duckduckgo.com/?q=nabor+kandydatow+rada+nadzorcza+URZ%C4%84D+GMINY+JELENIEWO+site%3Agov.pl" target="_blank" rel="noopener">szukaj ogłoszeń (brak rozpoznanego BIP)</a></li><li>Urząd Gminy Biała &mdash; <a href="https://www.gov.pl/web/bip/urzad-gminy-biala" target="_blank" rel="noopener"><code style="font-size:0.78em;">https://www.gov.pl/web/bip/urzad-gminy-biala</code></a></li><li>Urząd Gminy Bielawy &mdash; <a href="https://duckduckgo.com/?q=nabor+kandydatow+rada+nadzorcza+Urz%C4%85d+Gminy+Bielawy+site%3Agov.pl" target="_blank" rel="noopener">szukaj ogłoszeń (brak rozpoznanego BIP)</a></li><li>Urząd Gminy Bieliny &mdash; <a href="https://duckduckgo.com/?q=nabor+kandydatow+rada+nadzorcza+Urz%C4%85d+Gminy+Bieliny+site%3Agov.pl" target="_blank" rel="noopener">szukaj ogłoszeń (brak rozpoznanego BIP)</a></li><li>Urząd Gminy Biskupice &mdash; <a href="https://urzad.bip.biskupiec.pl" target="_blank" rel="noopener"><code style="font-size:0.78em;">https://urzad.bip.biskupiec.pl</code></a></li><li>Urząd Gminy Biskupiec &mdash; <a href="https://urzad.bip.biskupiec.pl" target="_blank" rel="noopener"><code style="font-size:0.78em;">https://urzad.bip.biskupiec.pl</code></a></li><li>Urząd Gminy Bledzew &mdash; <a href="https://www.gov.pl/web/bip/urzad-gminy-bledzew-lubuskie-miedzyrzecki-bledzew" target="_blank" rel="noopener"><code style="font-size:0.78em;">https://www.gov.pl/web/bip/urzad-gminy-bledzew-lubuskie-miedzyrzecki-bledzew</code></a></li><li>Urząd Gminy Bliżyn &mdash; <a href="https://www.ugblizyn.bip.doc.pl" target="_blank" rel="noopener"><code style="font-size:0.78em;">https://www.ugblizyn.bip.doc.pl</code></a></li><li>Urząd Gminy Bodzechów &mdash; <a href="https://duckduckgo.com/?q=nabor+kandydatow+rada+nadzorcza+Urz%C4%85d+Gminy+Bodzech%C3%B3w+site%3Agov.pl" target="_blank" rel="noopener">szukaj ogłoszeń (brak rozpoznanego BIP)</a></li><li>Urząd Gminy Boniewo &mdash; <a href="https://duckduckgo.com/?q=nabor+kandydatow+rada+nadzorcza+Urz%C4%85d+Gminy+Boniewo+site%3Agov.pl" target="_blank" rel="noopener">szukaj ogłoszeń (brak rozpoznanego BIP)</a></li><li>Urząd Gminy Borowa &mdash; <a href="https://borowa.bip.gov.pl" target="_blank" rel="noopener"><code style="font-size:0.78em;">https://borowa.bip.gov.pl</code></a></li><li>Urząd Gminy Borowie &mdash; <a href="https://www.bip.borowie.pl/531,e-urzad" target="_blank" rel="noopener"><code style="font-size:0.78em;">https://www.bip.borowie.pl/531,e-urzad</code></a></li><li>Urząd Gminy Borzęcin &mdash; <a href="https://duckduckgo.com/?q=nabor+kandydatow+rada+nadzorcza+Urz%C4%85d+Gminy+Borz%C4%99cin+site%3Agov.pl" target="_blank" rel="noopener">szukaj ogłoszeń (brak rozpoznanego BIP)</a></li><li>Urząd Gminy Bratian &mdash; <a href="http://www.bip.gminabratian.eu" target="_blank" rel="noopener"><code style="font-size:0.78em;">http://www.bip.gminabratian.eu</code></a></li><li>Urząd Gminy Brańsk &mdash; <a href="https://www.bip.bransk.um.gov.pl" target="_blank" rel="noopener"><code style="font-size:0.78em;">https://www.bip.bransk.um.gov.pl</code></a></li><li>Urząd Gminy Brodnica &mdash; <a href="https://duckduckgo.com/?q=nabor+kandydatow+rada+nadzorcza+Urz%C4%85d+Gminy+Brodnica+site%3Agov.pl" target="_blank" rel="noopener">szukaj ogłoszeń (brak rozpoznanego BIP)</a></li><li>Urząd Gminy Brody &mdash; <a href="https://www.gov.pl/web/bip/urzad-gminy-brody-swietokrzyskie-starachowicki-brody" target="_blank" rel="noopener"><code style="font-size:0.78em;">https://www.gov.pl/web/bip/urzad-gminy-brody-swietokrzyskie-starachowicki-brody</code></a></li><li>Urząd Gminy Bukowiec &mdash; <a href="https://duckduckgo.com/?q=nabor+kandydatow+rada+nadzorcza+Urz%C4%85d+Gminy+Bukowiec+site%3Agov.pl" target="_blank" rel="noopener">szukaj ogłoszeń (brak rozpoznanego BIP)</a></li><li>Urząd Gminy Ceranów &mdash; <a href="https://duckduckgo.com/?q=nabor+kandydatow+rada+nadzorcza+Urz%C4%85d+Gminy+Ceran%C3%B3w+site%3Agov.pl" target="_blank" rel="noopener">szukaj ogłoszeń (brak rozpoznanego BIP)</a></li><li>Urząd Gminy Chełmiec &mdash; <a href="https://bip.gov.pl/subjects/14616,Urząd+Gminy+Chełmiec.html" target="_blank" rel="noopener"><code style="font-size:0.78em;">https://bip.gov.pl/subjects/14616,Urząd+Gminy+Chełmiec.html</code></a></li><li>Urząd Gminy Chmielnik &mdash; <a href="https://www.gov.pl/web/bip/urzad-gminy-chmielnik" target="_blank" rel="noopener"><code style="font-size:0.78em;">https://www.gov.pl/web/bip/urzad-gminy-chmielnik</code></a></li><li>Urząd Gminy Chodzież &mdash; <a href="https://duckduckgo.com/?q=nabor+kandydatow+rada+nadzorcza+Urz%C4%85d+Gminy+Chodzie%C5%BC+site%3Agov.pl" target="_blank" rel="noopener">szukaj ogłoszeń (brak rozpoznanego BIP)</a></li><li>Urząd Gminy Chorkówka &mdash; <a href="https://duckduckgo.com/?q=nabor+kandydatow+rada+nadzorcza+Urz%C4%85d+Gminy+Chork%C3%B3wka+site%3Agov.pl" target="_blank" rel="noopener">szukaj ogłoszeń (brak rozpoznanego BIP)</a></li><li>Urząd Gminy Chrostkowo &mdash; <a href="https://duckduckgo.com/?q=nabor+kandydatow+rada+nadzorcza+Urz%C4%85d+Gminy+Chrostkowo+site%3Agov.pl" target="_blank" rel="noopener">szukaj ogłoszeń (brak rozpoznanego BIP)</a></li><li>Urząd Gminy Chrząstowice &mdash; <a href="https://chrzastowice.bip.net.pl" target="_blank" rel="noopener"><code style="font-size:0.78em;">https://chrzastowice.bip.net.pl</code></a></li><li>Urząd Gminy Chynów &mdash; <a href="https://duckduckgo.com/?q=nabor+kandydatow+rada+nadzorcza+Urz%C4%85d+Gminy+Chyn%C3%B3w+site%3Agov.pl" target="_blank" rel="noopener">szukaj ogłoszeń (brak rozpoznanego BIP)</a></li><li>Urząd Gminy Chąśno &mdash; <a href="https://duckduckgo.com/?q=nabor+kandydatow+rada+nadzorcza+Urz%C4%85d+Gminy+Ch%C4%85%C5%9Bno+site%3Agov.pl" target="_blank" rel="noopener">szukaj ogłoszeń (brak rozpoznanego BIP)</a></li><li>Urząd Gminy Chłopice &mdash; <a href="https://duckduckgo.com/?q=nabor+kandydatow+rada+nadzorcza+Urz%C4%85d+Gminy+Ch%C5%82opice+site%3Agov.pl" target="_blank" rel="noopener">szukaj ogłoszeń (brak rozpoznanego BIP)</a></li><li>Urząd Gminy Cisek &mdash; <a href="https://duckduckgo.com/?q=nabor+kandydatow+rada+nadzorcza+Urz%C4%85d+Gminy+Cisek+site%3Agov.pl" target="_blank" rel="noopener">szukaj ogłoszeń (brak rozpoznanego BIP)</a></li><li>Urząd Gminy Czermin &mdash; <a href="https://czermin-wlkp.bip.gov.pl" target="_blank" rel="noopener"><code style="font-size:0.78em;">https://czermin-wlkp.bip.gov.pl</code></a></li><li>Urząd Gminy Czernice Borowe &mdash; <a href="https://duckduckgo.com/?q=nabor+kandydatow+rada+nadzorcza+Urz%C4%85d+Gminy+Czernice+Borowe+site%3Agov.pl" target="_blank" rel="noopener">szukaj ogłoszeń (brak rozpoznanego BIP)</a></li><li>Urząd Gminy Czosnów &mdash; <a href="https://www.gov.pl/web/bip/urzad-gminy-czosnow" target="_blank" rel="noopener"><code style="font-size:0.78em;">https://www.gov.pl/web/bip/urzad-gminy-czosnow</code></a></li><li>Urząd Gminy Damasławek &mdash; <a href="https://duckduckgo.com/?q=nabor+kandydatow+rada+nadzorcza+Urz%C4%85d+Gminy+Damas%C5%82awek+site%3Agov.pl" target="_blank" rel="noopener">szukaj ogłoszeń (brak rozpoznanego BIP)</a></li><li>Urząd Gminy Darłowo &mdash; <a href="https://www.gov.pl/web/bip/urzad-gminy-darlowo-zachodniopomorskie-slawienski-darlowo" target="_blank" rel="noopener"><code style="font-size:0.78em;">https://www.gov.pl/web/bip/urzad-gminy-darlowo-zachodniopomorskie-slawienski-darlowo</code></a></li><li>Urząd Gminy Dobre &mdash; <a href="https://duckduckgo.com/?q=nabor+kandydatow+rada+nadzorcza+Urz%C4%85d+Gminy+Dobre+site%3Agov.pl" target="_blank" rel="noopener">szukaj ogłoszeń (brak rozpoznanego BIP)</a></li><li>Urząd Gminy Dobryszyce &mdash; <a href="https://duckduckgo.com/?q=nabor+kandydatow+rada+nadzorcza+Urz%C4%85d+Gminy+Dobryszyce+site%3Agov.pl" target="_blank" rel="noopener">szukaj ogłoszeń (brak rozpoznanego BIP)</a></li><li>Urząd Gminy Dobrzyniewo Duże &mdash; <a href="https://duckduckgo.com/?q=nabor+kandydatow+rada+nadzorcza+Urz%C4%85d+Gminy+Dobrzyniewo+Du%C5%BCe+site%3Agov.pl" target="_blank" rel="noopener">szukaj ogłoszeń (brak rozpoznanego BIP)</a></li><li>Urząd Gminy Domaradz &mdash; <a href="https://domaradz.bip.gov.pl" target="_blank" rel="noopener"><code style="font-size:0.78em;">https://domaradz.bip.gov.pl</code></a></li><li>Urząd Gminy Dragacz &mdash; <a href="https://www.gov.pl/web/bip/urzad-gminy-dragacz" target="_blank" rel="noopener"><code style="font-size:0.78em;">https://www.gov.pl/web/bip/urzad-gminy-dragacz</code></a></li><li>Urząd Gminy Dubienka &mdash; <a href="https://duckduckgo.com/?q=nabor+kandydatow+rada+nadzorcza+Urz%C4%85d+Gminy+Dubienka+site%3Agov.pl" target="_blank" rel="noopener">szukaj ogłoszeń (brak rozpoznanego BIP)</a></li><li>Urząd Gminy Duszniki &mdash; <a href="https://www.gov.pl/web/bip/urzad-gminy-duszniki-wielkopolskie-szamotulski-duszniki" target="_blank" rel="noopener"><code style="font-size:0.78em;">https://www.gov.pl/web/bip/urzad-gminy-duszniki-wielkopolskie-szamotulski-duszniki</code></a></li><li>Urząd Gminy Dygowo &mdash; <a href="https://bip.dygowo.pl/bip/urzad-gminy-dygowo" target="_blank" rel="noopener"><code style="font-size:0.78em;">https://bip.dygowo.pl/bip/urzad-gminy-dygowo</code></a></li><li>Urząd Gminy Dąbie &mdash; <a href="https://www.bip.dabie.pl/51/Urzad_Gminy" target="_blank" rel="noopener"><code style="font-size:0.78em;">https://www.bip.dabie.pl/51/Urzad_Gminy</code></a></li><li>Urząd Gminy Dąbrowa &mdash; <a href="https://duckduckgo.com/?q=nabor+kandydatow+rada+nadzorcza+Urz%C4%85d+Gminy+D%C4%85browa+site%3Agov.pl" target="_blank" rel="noopener">szukaj ogłoszeń (brak rozpoznanego BIP)</a></li><li>Urząd Gminy Dąbrowa Chełmińska &mdash; <a href="https://duckduckgo.com/?q=nabor+kandydatow+rada+nadzorcza+Urz%C4%85d+Gminy+D%C4%85browa+Che%C5%82mi%C5%84ska+site%3Agov.pl" target="_blank" rel="noopener">szukaj ogłoszeń (brak rozpoznanego BIP)</a></li><li>Urząd Gminy Dąbrówka &mdash; <a href="https://duckduckgo.com/?q=nabor+kandydatow+rada+nadzorcza+Urz%C4%85d+Gminy+D%C4%85br%C3%B3wka+site%3Agov.pl" target="_blank" rel="noopener">szukaj ogłoszeń (brak rozpoznanego BIP)</a></li><li>Urząd Gminy Dębe Wielkie &mdash; <a href="https://www.gov.pl/web/bip/urzad-gminy-debe-wielkie" target="_blank" rel="noopener"><code style="font-size:0.78em;">https://www.gov.pl/web/bip/urzad-gminy-debe-wielkie</code></a></li><li>Urząd Gminy Dębowiec &mdash; <a href="https://debowiec.bip.info.pl" target="_blank" rel="noopener"><code style="font-size:0.78em;">https://debowiec.bip.info.pl</code></a></li><li>Urząd Gminy Filipów &mdash; <a href="https://filipow.bip.gov.pl" target="_blank" rel="noopener"><code style="font-size:0.78em;">https://filipow.bip.gov.pl</code></a></li><li>Urząd Gminy Garbatka-Letnisko &mdash; <a href="https://duckduckgo.com/?q=nabor+kandydatow+rada+nadzorcza+Urz%C4%85d+Gminy+Garbatka-Letnisko+site%3Agov.pl" target="_blank" rel="noopener">szukaj ogłoszeń (brak rozpoznanego BIP)</a></li><li>Urząd Gminy Gizałki &mdash; <a href="https://www.gov.pl/web/bip/urzad-gminy-gizalki" target="_blank" rel="noopener"><code style="font-size:0.78em;">https://www.gov.pl/web/bip/urzad-gminy-gizalki</code></a></li><li>Urząd Gminy Gniewino &mdash; <a href="https://bip.gops.gniewino.pl/bip" target="_blank" rel="noopener"><code style="font-size:0.78em;">https://bip.gops.gniewino.pl/bip</code></a></li><li>Urząd Gminy Gnojnik &mdash; <a href="https://www.gov.pl/web/bip/urzad-gminy-gnojnik-malopolskie-brzeski-gnojnik" target="_blank" rel="noopener"><code style="font-size:0.78em;">https://www.gov.pl/web/bip/urzad-gminy-gnojnik-malopolskie-brzeski-gnojnik</code></a></li><li>Urząd Gminy Gnojno &mdash; <a href="http://www.bip.gminy.com.pl/gnojno" target="_blank" rel="noopener"><code style="font-size:0.78em;">http://www.bip.gminy.com.pl/gnojno</code></a></li><li>Urząd Gminy Goczałkowice-Zdrój &mdash; <a href="https://www.gov.pl/web/bip/urzad-gminy-goczalkowice-zdroj-slaskie-pszczynski-goczalkowice-zdroj" target="_blank" rel="noopener"><code style="font-size:0.78em;">https://www.gov.pl/web/bip/urzad-gminy-goczalkowice-zdroj-slaskie-pszczynski-goczalkowice-zdroj</code></a></li><li>Urząd Gminy Godów &mdash; <a href="https://godow.bip.net.pl" target="_blank" rel="noopener"><code style="font-size:0.78em;">https://godow.bip.net.pl</code></a></li><li>Urząd Gminy Goleszów &mdash; <a href="https://goleszow.bip.net.pl" target="_blank" rel="noopener"><code style="font-size:0.78em;">https://goleszow.bip.net.pl</code></a></li><li>Urząd Gminy Gomunice &mdash; <a href="https://duckduckgo.com/?q=nabor+kandydatow+rada+nadzorcza+Urz%C4%85d+Gminy+Gomunice+site%3Agov.pl" target="_blank" rel="noopener">szukaj ogłoszeń (brak rozpoznanego BIP)</a></li><li>Urząd Gminy Gorlice &mdash; <a href="https://www.gov.pl/web/bip/urzad-gminy-gorlice" target="_blank" rel="noopener"><code style="font-size:0.78em;">https://www.gov.pl/web/bip/urzad-gminy-gorlice</code></a></li><li>Urząd Gminy Gostynin &mdash; <a href="https://umgostynin.bip.org.pl" target="_blank" rel="noopener"><code style="font-size:0.78em;">https://umgostynin.bip.org.pl</code></a></li><li>Urząd Gminy Gołymin-Ośrodek &mdash; <a href="https://duckduckgo.com/?q=nabor+kandydatow+rada+nadzorcza+Urz%C4%85d+Gminy+Go%C5%82ymin-O%C5%9Brodek+site%3Agov.pl" target="_blank" rel="noopener">szukaj ogłoszeń (brak rozpoznanego BIP)</a></li><li>Urząd Gminy Grodziczno &mdash; <a href="https://duckduckgo.com/?q=nabor+kandydatow+rada+nadzorcza+Urz%C4%85d+Gminy+Grodziczno+site%3Agov.pl" target="_blank" rel="noopener">szukaj ogłoszeń (brak rozpoznanego BIP)</a></li><li>Urząd Gminy Grodziec &mdash; <a href="https://www.gov.pl/web/bip/urzad-gminy-grodziec" target="_blank" rel="noopener"><code style="font-size:0.78em;">https://www.gov.pl/web/bip/urzad-gminy-grodziec</code></a></li><li>Urząd Gminy Gronowo Elbląskie &mdash; <a href="https://duckduckgo.com/?q=nabor+kandydatow+rada+nadzorcza+Urz%C4%85d+Gminy+Gronowo+Elbl%C4%85skie+site%3Agov.pl" target="_blank" rel="noopener">szukaj ogłoszeń (brak rozpoznanego BIP)</a></li><li>Urząd Gminy Grybów &mdash; <a href="https://grybow.pl/tag/bip" target="_blank" rel="noopener"><code style="font-size:0.78em;">https://grybow.pl/tag/bip</code></a></li><li>Urząd Gminy Grębocice &mdash; <a href="https://duckduckgo.com/?q=nabor+kandydatow+rada+nadzorcza+Urz%C4%85d+Gminy+Gr%C4%99bocice+site%3Agov.pl" target="_blank" rel="noopener">szukaj ogłoszeń (brak rozpoznanego BIP)</a></li><li>Urząd Gminy Gręboszów &mdash; <a href="https://duckduckgo.com/?q=nabor+kandydatow+rada+nadzorcza+Urz%C4%85d+Gminy+Gr%C4%99bosz%C3%B3w+site%3Agov.pl" target="_blank" rel="noopener">szukaj ogłoszeń (brak rozpoznanego BIP)</a></li><li>Urząd Gminy Górzyca &mdash; <a href="https://gorzyca.bip.net.pl" target="_blank" rel="noopener"><code style="font-size:0.78em;">https://gorzyca.bip.net.pl</code></a></li><li>Urząd Gminy Głogów &mdash; <a href="https://www.gov.pl/web/bip/urzad-gminy-glogow-dolnoslaskie-glogowski-glogow" target="_blank" rel="noopener"><code style="font-size:0.78em;">https://www.gov.pl/web/bip/urzad-gminy-glogow-dolnoslaskie-glogowski-glogow</code></a></li><li>Urząd Gminy Hażlach &mdash; <a href="https://duckduckgo.com/?q=nabor+kandydatow+rada+nadzorcza+Urz%C4%85d+Gminy+Ha%C5%BClach+site%3Agov.pl" target="_blank" rel="noopener">szukaj ogłoszeń (brak rozpoznanego BIP)</a></li><li>Urząd Gminy Horodło &mdash; <a href="https://duckduckgo.com/?q=nabor+kandydatow+rada+nadzorcza+Urz%C4%85d+Gminy+Horod%C5%82o+site%3Agov.pl" target="_blank" rel="noopener">szukaj ogłoszeń (brak rozpoznanego BIP)</a></li><li>Urząd Gminy Horyniec Zdroj &mdash; <a href="https://duckduckgo.com/?q=nabor+kandydatow+rada+nadzorcza+Urz%C4%85d+Gminy+Horyniec+Zdroj+site%3Agov.pl" target="_blank" rel="noopener">szukaj ogłoszeń (brak rozpoznanego BIP)</a></li><li>Urząd Gminy Igołomia-Wawrzeńczyce &mdash; <a href="https://duckduckgo.com/?q=nabor+kandydatow+rada+nadzorcza+Urz%C4%85d+Gminy+Igo%C5%82omia-Wawrze%C5%84czyce+site%3Agov.pl" target="_blank" rel="noopener">szukaj ogłoszeń (brak rozpoznanego BIP)</a></li><li>Urząd Gminy Iwanowice &mdash; <a href="https://www.iwanowice.pl/bip" target="_blank" rel="noopener"><code style="font-size:0.78em;">https://www.iwanowice.pl/bip</code></a></li><li>Urząd Gminy Izabelin &mdash; <a href="https://izabelin.pl/bip" target="_blank" rel="noopener"><code style="font-size:0.78em;">https://izabelin.pl/bip</code></a></li><li>Urząd Gminy Jarosław &mdash; <a href="https://duckduckgo.com/?q=nabor+kandydatow+rada+nadzorcza+Urz%C4%85d+Gminy+Jaros%C5%82aw+site%3Agov.pl" target="_blank" rel="noopener">szukaj ogłoszeń (brak rozpoznanego BIP)</a></li><li>Urząd Gminy Jasieniec &mdash; <a href="https://jasieniec.bip.gov.pl" target="_blank" rel="noopener"><code style="font-size:0.78em;">https://jasieniec.bip.gov.pl</code></a></li><li>Urząd Gminy Jeżewo &mdash; <a href="http://www.bip.ug-jezewo.lo.pl" target="_blank" rel="noopener"><code style="font-size:0.78em;">http://www.bip.ug-jezewo.lo.pl</code></a></li><li>Urząd Gminy Joniec &mdash; <a href="https://www.gov.pl/web/bip/urzad-gminy-joniec-mazowieckie-plonski-joniec" target="_blank" rel="noopener"><code style="font-size:0.78em;">https://www.gov.pl/web/bip/urzad-gminy-joniec-mazowieckie-plonski-joniec</code></a></li><li>Urząd Gminy Juchnowiec Kościelny &mdash; <a href="https://duckduckgo.com/?q=nabor+kandydatow+rada+nadzorcza+Urz%C4%85d+Gminy+Juchnowiec+Ko%C5%9Bcielny+site%3Agov.pl" target="_blank" rel="noopener">szukaj ogłoszeń (brak rozpoznanego BIP)</a></li><li>Urząd Gminy Kalinowo &mdash; <a href="https://duckduckgo.com/?q=nabor+kandydatow+rada+nadzorcza+Urz%C4%85d+Gminy+Kalinowo+site%3Agov.pl" target="_blank" rel="noopener">szukaj ogłoszeń (brak rozpoznanego BIP)</a></li><li>Urząd Gminy Kamienna Góra &mdash; <a href="https://duckduckgo.com/?q=nabor+kandydatow+rada+nadzorcza+Urz%C4%85d+Gminy+Kamienna+G%C3%B3ra+site%3Agov.pl" target="_blank" rel="noopener">szukaj ogłoszeń (brak rozpoznanego BIP)</a></li><li>Urząd Gminy Kamionka Wielka &mdash; <a href="https://www.gov.pl/web/bip/urzad-gminy-kamionka-wielka-malopolskie-nowosadecki-kamionka-wielka" target="_blank" rel="noopener"><code style="font-size:0.78em;">https://www.gov.pl/web/bip/urzad-gminy-kamionka-wielka-malopolskie-nowosadecki-kamionka-wielka</code></a></li><li>Urząd Gminy Karnice &mdash; <a href="https://karnice.bip.alfatv.pl/zmiany//lista/480.dhtml" target="_blank" rel="noopener"><code style="font-size:0.78em;">https://karnice.bip.alfatv.pl/zmiany//lista/480.dhtml</code></a></li><li>Urząd Gminy Kijewo Królewskie &mdash; <a href="https://www.gov.pl/web/bip/urzad-gminy-kijewo-krolewskie-kujawsko-pomorskie-chelminski-kijewo-krolewskie" target="_blank" rel="noopener"><code style="font-size:0.78em;">https://www.gov.pl/web/bip/urzad-gminy-kijewo-krolewskie-kujawsko-pomorskie-chelminski-kijewo-krolewskie</code></a></li><li>Urząd Gminy Kleszczewo &mdash; <a href="https://duckduckgo.com/?q=nabor+kandydatow+rada+nadzorcza+Urz%C4%85d+Gminy+Kleszczewo+site%3Agov.pl" target="_blank" rel="noopener">szukaj ogłoszeń (brak rozpoznanego BIP)</a></li><li>Urząd Gminy Klucze &mdash; <a href="https://duckduckgo.com/?q=nabor+kandydatow+rada+nadzorcza+Urz%C4%85d+Gminy+Klucze+site%3Agov.pl" target="_blank" rel="noopener">szukaj ogłoszeń (brak rozpoznanego BIP)</a></li><li>Urząd Gminy Klukowo &mdash; <a href="https://duckduckgo.com/?q=nabor+kandydatow+rada+nadzorcza+Urz%C4%85d+Gminy+Klukowo+site%3Agov.pl" target="_blank" rel="noopener">szukaj ogłoszeń (brak rozpoznanego BIP)</a></li><li>Urząd Gminy Kętrzyn &mdash; <a href="https://www.bip.gminaketrzyn.pl" target="_blank" rel="noopener"><code style="font-size:0.78em;">https://www.bip.gminaketrzyn.pl</code></a></li><li>Urząd Gminy Kłodzko &mdash; <a href="https://www.bip.klodzko.pl" target="_blank" rel="noopener"><code style="font-size:0.78em;">https://www.bip.klodzko.pl</code></a></li><li>Urząd Gminy Kłomnice &mdash; <a href="https://www.bip.klomnice.pl" target="_blank" rel="noopener"><code style="font-size:0.78em;">https://www.bip.klomnice.pl</code></a></li><li>Urząd Gminy i Miasta Koziegłowy &mdash; <a href="https://kozieglowy.bip.net.pl" target="_blank" rel="noopener"><code style="font-size:0.78em;">https://kozieglowy.bip.net.pl</code></a></li><li>Urząd Gminy i Miasta Pieńsk &mdash; <a href="https://duckduckgo.com/?q=nabor+kandydatow+rada+nadzorcza+Urz%C4%85d+Gminy+i+Miasta+Pie%C5%84sk+site%3Agov.pl" target="_blank" rel="noopener">szukaj ogłoszeń (brak rozpoznanego BIP)</a></li><li>Urząd Gminy i Miasta Pisz &mdash; <a href="https://duckduckgo.com/?q=nabor+kandydatow+rada+nadzorcza+Urz%C4%85d+Gminy+i+Miasta+Pisz+site%3Agov.pl" target="_blank" rel="noopener">szukaj ogłoszeń (brak rozpoznanego BIP)</a></li><li>Urząd Gminy i Miasta w Chęcinach &mdash; <a href="https://duckduckgo.com/?q=nabor+kandydatow+rada+nadzorcza+Urz%C4%85d+Gminy+i+Miasta+w+Ch%C4%99cinach+site%3Agov.pl" target="_blank" rel="noopener">szukaj ogłoszeń (brak rozpoznanego BIP)</a></li><li>Urząd Gminy i Miasta w Grójcu &mdash; <a href="https://grojecmiasto.bip.info.pl" target="_blank" rel="noopener"><code style="font-size:0.78em;">https://grojecmiasto.bip.info.pl</code></a></li><li>Urząd Gminy i Miasta w Miechowie &mdash; <a href="https://duckduckgo.com/?q=nabor+kandydatow+rada+nadzorcza+Urz%C4%85d+Gminy+i+Miasta+w+Miechowie+site%3Agov.pl" target="_blank" rel="noopener">szukaj ogłoszeń (brak rozpoznanego BIP)</a></li><li>Urząd Gminy i Miasta w Ozimku &mdash; <a href="https://www.gov.pl/web/bip/urzad-gminy-i-miasta-w-ozimku" target="_blank" rel="noopener"><code style="font-size:0.78em;">https://www.gov.pl/web/bip/urzad-gminy-i-miasta-w-ozimku</code></a></li></ul>
+</details>
+
+    <div class="section-heading">Lista ogłoszeń (1)</div>
+    
+<div class="card" id="ann-1">
+  <div class="card-header">
+    <div class="card-number">1</div>
+    <div class="card-title">
+      <a href="https://trybunal.gov.pl/postepowanie-i-orzeczenia/komunikaty-prasowe/komunikaty-po/art/6808-zasady-i-tryb-wyboru-kandydatow-na-czlonkow-rad-nadzorczych-spolek-skarbu-panstwa" target="_blank" rel="noopener">Trybunał Konstytucyjny: Zasady i tryb wyboru kandydatów na ...</a>
+    </div>
+  </div>
+  <div class="card-body">
+    <div class="meta-row">
+      <span class="meta-pill date-unknown">&#128197; Data ogłoszenia: brak</span>
+      <span class="meta-pill">&#127760; trybunal.gov.pl</span>
+    </div>
+    <a class="url-link" href="https://trybunal.gov.pl/postepowanie-i-orzeczenia/komunikaty-prasowe/komunikaty-po/art/6808-zasady-i-tryb-wyboru-kandydatow-na-czlonkow-rad-nadzorczych-spolek-skarbu-panstwa" target="_blank" rel="noopener">&#128279; https://trybunal.gov.pl/postepowanie-i-orzeczenia/komunikaty-prasowe/komunikaty-po/art/6808-zasady-i-tryb-wyboru-kandydatow-na-czlonkow-rad-nadzorczych-spolek-skarbu-panstwa</a>
+    <div class="label">Skrót ogłoszenia</div>
+    <div class="summary-box">Przepisy te mają służyć wyłonieniu osób, spośród których Minister Skarbu Państwa – realizując kompetencję wynikającą z przepisów ustawy – wybiera członka rady nadzorczej w spółkach z udziałem Skarbu Państwa.</div>
+    <details>
+      <summary>Pokaż pełne szczegóły</summary>
+      <div class="details-content">Przepisy te mają służyć wyłonieniu osób, spośród których Minister Skarbu Państwa – realizując kompetencję wynikającą z przepisów ustawy – wybiera członka rady nadzorczej w spółkach z udziałem Skarbu Państwa.</div>
+    </details>
+  </div>
+</div>
+
+    <footer>
+      Raport wygenerowany automatycznie &nbsp;·&nbsp; 2026-11-30 05:15 &nbsp;·&nbsp;
+      <a href="../index.html">&#8592; Wszystkie raporty</a>
+    </footer>
+  </div>
+
+</body>
+</html>
